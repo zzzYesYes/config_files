@@ -3,6 +3,7 @@ return {
     dependencies = { "nvim-telescope/telescope.nvim" },
     config = function()
         require("ndsh").setup({
+            log = { level = "debug" },
             keys = {
                 toggle = "<leader>ant",
                 sessions = "<leader>ans",
