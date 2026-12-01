@@ -10,6 +10,7 @@ return {
                 model = "<leader>anM",
                 reasoning = "<leader>ane",
                 connect = "<leader>anp",
+                plan_toggle = "<S-Tab>",
                 new_session = false, -- create sessions with /new instead
             },
         })
