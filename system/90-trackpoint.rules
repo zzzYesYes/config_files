@@ -1,0 +1,33 @@
+# ThinkPad TrackPoint drift mitigation — STAGED, not installed.
+#
+# Install only after verification:
+#   sudo install -m644 ~/config_files/system/90-trackpoint.rules /etc/udev/rules.d/90-trackpoint.rules
+#   sudo udevadm control --reload-rules
+#   sudo udevadm trigger --subsystem-match=serio --action=change
+#
+# Verify the value before committing to it:
+#   cat /sys/bus/serio/devices/serio2/drift_time
+#
+# Rationale: drift_time=0 disables the kernel's periodic re-zeroing of the
+# pointing stick, which can latch a bias while the cap is slightly pressed.
+# This is the first thing to A/B test with
+#   ~/config_files/hypr/scripts/trackpoint-drift-test.sh 600
+#
+# Match on the description, not on serioN — the numbering is not stable.
+#
+# If the rule does not apply (the attribute is created by psmouse during probe,
+# which can land after the serio "add" event), use this one-shot unit instead:
+#
+#   [Unit]
+#   Description=Tune ThinkPad TrackPoint drift
+#   After=multi-user.target
+#
+#   [Service]
+#   Type=oneshot
+#   RemainAfterExit=yes
+#   ExecStart=/bin/sh -c 'for i in $(seq 1 50); do [ -w /sys/bus/serio/devices/serio2/drift_time ] && break; sleep 0.2; done; echo 0 > /sys/bus/serio/devices/serio2/drift_time'
+#
+#   [Install]
+#   WantedBy=multi-user.target
+
+ACTION=="add|change", SUBSYSTEM=="serio", ATTR{description}=="RMI4 PS/2 pass-through", ATTR{drift_time}="0"
