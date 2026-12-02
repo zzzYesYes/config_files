@@ -68,3 +68,8 @@ end
 -- if you only want these mappings for toggle term use term://*toggleterm#* instead
 vim.cmd('autocmd! TermOpen term://* lua set_terminal_keymaps()')
 
+-- System clipboard. `clipboard=unnamedplus` (options.lua) already routes plain
+-- yanks there; these make an explicit, deliberate copy available too.
+vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]], { desc = "Yank to system clipboard" })
+vim.keymap.set({ "n" }, "<leader>Y", [["+Y]], { desc = "Yank line to system clipboard" })
+
