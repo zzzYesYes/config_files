@@ -257,6 +257,14 @@ hl.device({
     sensitivity = -0.5,
 })
 
+-- Built-in touchpad: disabled by default (TrackPoint-only workflow), so the
+-- machine boots into the intended state without running the toggle script.
+-- Runtime toggle: SUPER+T -> scripts/toggle-touchpad.lua
+hl.device({
+    name    = "synaptics-tm3276-022",
+    enabled = false,
+})
+
 
 ---------------------
 ---- KEYBINDINGS ----

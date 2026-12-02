@@ -243,7 +243,9 @@ function NetworkSection() {
 
 const HAS_TOUCHPAD =
   exec(
-    "bash -c \"hyprctl devices | grep -qiE 'synaptics|elan|touchpad|ps/2' && echo yes || echo no\"",
+    // Exclude the TrackPoint: its normalized name ("tpps/2-ibm-trackpoint")
+    // matches a naive "ps/2" pattern, which made this permanently true.
+    "bash -c \"hyprctl devices | grep -iE 'synaptics|elan|touchpad' | grep -qvi trackpoint && echo yes || echo no\"",
   ).trim() === "yes"
 
 function TouchpadSection() {
