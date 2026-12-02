@@ -3,6 +3,7 @@ return {
     dependencies = { "nvim-telescope/telescope.nvim" },
     config = function()
         require("ndsh").setup({
+            markdown_highlight = "syntax",
             log = { level = "debug" },
             keys = {
                 toggle = "<leader>ant",
