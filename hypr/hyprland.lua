@@ -221,6 +221,13 @@ hl.config({
     },
 })
 
+-- Disable the "support Hyprland" donation nag shown after updates
+hl.config({
+    ecosystem = {
+        no_donation_nag = true,
+    },
+})
+
 
 ---------------
 ---- INPUT ----
