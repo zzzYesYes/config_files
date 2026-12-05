@@ -319,6 +319,9 @@ hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("/home/zzz/.config/hypr/scripts/toggl
 -- Toggle bluetooth
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("/home/zzz/.config/hypr/scripts/toggle-bluetooth.lua"))
 
+-- Toggle blue light filter (hyprsunset)
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("/home/zzz/.config/hypr/scripts/toggle-bluelight.lua"))
+
 -- Bluetooth device menu (rofi)
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("/home/zzz/.config/waybar/bt-menu.lua"))
 
