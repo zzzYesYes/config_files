@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# One-time setup for the sing-box bwg-la client on a new machine.
-# The real bwg-la.json is NOT in git (contains proxy credentials) —
+# One-time setup for the sing-box proxy client on a new machine.
+# The real proxy.json is NOT in git (contains proxy credentials) —
 # copy it over separately, e.g.:
-#   scp source-host:~/.config/sing-box/bwg-la.json ~/.config/sing-box/
+#   scp source-host:~/.config/sing-box/proxy.json ~/.config/sing-box/
 set -euo pipefail
 
 if ! command -v sing-box >/dev/null; then
@@ -12,8 +12,8 @@ fi
 
 mkdir -p ~/.config/sing-box
 
-if [ ! -f ~/.config/sing-box/bwg-la.json ]; then
-  echo "missing ~/.config/sing-box/bwg-la.json — copy it from another machine (see header comment)" >&2
+if [ ! -f ~/.config/sing-box/proxy.json ]; then
+  echo "missing ~/.config/sing-box/proxy.json — copy it from another machine (see header comment)" >&2
   exit 1
 fi
 
@@ -21,7 +21,7 @@ fi
 sudo setcap 'cap_net_admin,cap_net_bind_service,cap_net_raw=ep' "$(command -v sing-box)"
 
 mkdir -p ~/.config/systemd/user
-cp "$(dirname "$0")/sing-box-bwg.service" ~/.config/systemd/user/
+cp "$(dirname "$0")/sing-box-proxy.service" ~/.config/systemd/user/
 
 # CN routing rule-sets (downloaded via the tunnel if it's up, else direct)
 RULE_DIR=~/.local/share/sing-box
@@ -38,4 +38,4 @@ sudo ln -sf "$RULE_DIR/geosite-geolocation-cn.srs" "$RULE_DIR/geoip-cn.srs" /var
 
 systemctl --user daemon-reload
 
-echo "done. toggle with: systemctl --user start/stop sing-box-bwg (aliases: proxyon/proxyoff)"
+echo "done. toggle with: systemctl --user start/stop sing-box-proxy (aliases: proxyon/proxyoff)"

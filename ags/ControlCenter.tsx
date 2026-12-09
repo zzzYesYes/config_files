@@ -280,7 +280,7 @@ function SingBoxSection() {
   const state = createPoll(
     "inactive",
     2000,
-    "bash -c 'systemctl --user is-active sing-box-bwg || true'",
+    "bash -c 'systemctl --user is-active sing-box-proxy || true'",
   )
   const active = state((s) => s.trim() === "active")
 
@@ -293,10 +293,10 @@ function SingBoxSection() {
         class={active((a) => (a ? "icon-btn" : "icon-btn off"))}
         onClicked={() =>
           execAsync(
-            `systemctl --user ${state.get().trim() === "active" ? "stop" : "start"} sing-box-bwg`,
+            `systemctl --user ${state.get().trim() === "active" ? "stop" : "start"} sing-box-proxy`,
           ).catch(() => {})
         }
-        tooltipText="Toggle proxy (bwg-la)"
+        tooltipText="Toggle proxy"
       >
         <label label={VPN_ICON} />
       </button>
@@ -304,7 +304,7 @@ function SingBoxSection() {
         class="bt-status"
         hexpand
         xalign={0}
-        label={active((a) => (a ? "Proxy on · bwg-la" : "Proxy off"))}
+        label={active((a) => (a ? "Proxy on" : "Proxy off"))}
       />
     </box>
   )

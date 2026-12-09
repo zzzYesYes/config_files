@@ -11,7 +11,7 @@ export PATH=/home/zzzpx0/.local/bin:$PATH
 eval "$(starship init bash)"
 eval "$(zoxide init bash)"
 
-# sing-box proxy toggle (bwg-la)
-alias proxyon="systemctl --user start sing-box-bwg && sleep 1 && systemctl --user is-active sing-box-bwg"
-alias proxyoff="systemctl --user stop sing-box-bwg"
-alias proxystatus="systemctl --user status sing-box-bwg --no-pager"
+# sing-box proxy toggle (proxy)
+alias proxyon="systemctl --user start sing-box-proxy && sleep 1 && systemctl --user is-active sing-box-proxy"
+alias proxyoff="systemctl --user stop sing-box-proxy"
+alias proxystatus="systemctl --user status sing-box-proxy --no-pager"

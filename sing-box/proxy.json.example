@@ -14,7 +14,7 @@
         "type": "tls",
         "tag": "proxy-dns",
         "server": "1.1.1.1",
-        "detour": "bwg-la"
+        "detour": "proxy"
       }
     ],
     "strategy": "ipv4_only",
@@ -53,7 +53,7 @@
   "outbounds": [
     {
       "type": "vless",
-      "tag": "bwg-la",
+      "tag": "proxy",
       "server": "SERVER_IP",
       "server_port": SERVER_PORT,
       "uuid": "UUID",
@@ -119,7 +119,7 @@
         "path": "/var/lib/sing-box/geoip-cn.srs"
       }
     ],
-    "final": "bwg-la",
+    "final": "proxy",
     "auto_detect_interface": true,
     "default_domain_resolver": "local-dns"
   }

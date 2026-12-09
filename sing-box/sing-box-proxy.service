@@ -1,10 +1,10 @@
 [Unit]
-Description=sing-box client (bwg-la VLESS+Reality, TUN mode)
+Description=sing-box client (proxy VLESS+Reality, TUN mode)
 After=network-online.target
 Wants=network-online.target
 
 [Service]
-ExecStart=/usr/sbin/sing-box run -c %h/.config/sing-box/bwg-la.json
+ExecStart=/usr/sbin/sing-box run -c %h/.config/sing-box/proxy.json
 Restart=on-failure
 RestartSec=5
 
