@@ -2,3 +2,6 @@ nvim/plugin/packer_compiled.lua
 configstore/*
 */session/*
 hypr/monitors.lua
+
+# contains proxy credentials, synced out-of-band (see sing-box/setup.sh)
+sing-box/bwg-la.json

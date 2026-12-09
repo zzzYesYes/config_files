@@ -1,0 +1,12 @@
+[Unit]
+Description=sing-box client (bwg-la VLESS+Reality, TUN mode)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/sbin/sing-box run -c %h/.config/sing-box/bwg-la.json
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

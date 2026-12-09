@@ -276,6 +276,40 @@ function TouchpadSection() {
   )
 }
 
+function SingBoxSection() {
+  const state = createPoll(
+    "inactive",
+    2000,
+    "bash -c 'systemctl --user is-active sing-box-bwg || true'",
+  )
+  const active = state((s) => s.trim() === "active")
+
+  // nf-md-vpn, same U+F05xx block as the verified wifi icons
+  const VPN_ICON = "\u{F0582}"
+
+  return (
+    <box class="slider-row" spacing={8}>
+      <button
+        class={active((a) => (a ? "icon-btn" : "icon-btn off"))}
+        onClicked={() =>
+          execAsync(
+            `systemctl --user ${state.get().trim() === "active" ? "stop" : "start"} sing-box-bwg`,
+          ).catch(() => {})
+        }
+        tooltipText="Toggle proxy (bwg-la)"
+      >
+        <label label={VPN_ICON} />
+      </button>
+      <label
+        class="bt-status"
+        hexpand
+        xalign={0}
+        label={active((a) => (a ? "Proxy on · bwg-la" : "Proxy off"))}
+      />
+    </box>
+  )
+}
+
 function MediaSection() {
   const mpris = AstalMpris.get_default()
   const players = createBinding(mpris, "players")
@@ -346,6 +380,7 @@ export default function ControlCenter() {
         <BrightnessSlider />
         <BluetoothSection />
         <NetworkSection />
+        <SingBoxSection />
         {HAS_TOUCHPAD && <TouchpadSection />}
         <MediaSection />
       </box>
